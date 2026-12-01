@@ -170,7 +170,7 @@
   "Windows 版": "Windows version",
   "网页版可以直接在浏览器里开玩，不用下载；Windows / Mac 版下载解压后运行。": "The web version runs right in the browser with no download; the Windows / Mac builds run after downloading and extracting.",
   "网页版直接游玩": "Play in browser",
-  "Windows 版（约 93 MB）": "Windows version (about 93 MB)",
+  "Windows 版（约 94 MB）": "Windows version (about 94 MB)",
   "Mac 版（约 114 MB）": "Mac version (about 114 MB)",
   "Windows 版解压后双击 Adventurerror.exe 运行；Mac 版解压后打开 Adventurerror.app，如果系统提示无法验证开发者，去「系统设置 → 隐私与安全性」里点「仍要打开」。网页版首次加载约 70 MB，建议用桌面浏览器、戴耳机游玩。可在设置-文本处更改中英文。": "Extract the Windows build and double-click Adventurerror.exe to run. Extract the Mac build and open Adventurerror.app; if macOS says the developer cannot be verified, click Open Anyway under System Settings -> Privacy & Security. The web version downloads about 70 MB on first load, so a desktop browser and headphones are recommended. You can change between Chinese and English under Settings - Text.",
   "Mac 版": "Mac version",
