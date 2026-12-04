@@ -1,0 +1,52 @@
+﻿序号,角色(target),造型名(costume),替换用文件,sb3内文件名(md5),原始尺寸,格式,"旋转中心X,Y",bitmapResolution,"角色坐标X,Y",用途/状态
+1,Stage,backdrop1,00_背景_Stage/backdrop1.svg,87ec29ad216c0074c731d581c7f40c39.svg,x,SVG,"240,180",,"None,None",
+2,Stage,bg_new,00_背景_Stage/bg_new.png,13572c7023a6e5ad27a3e6e69f1376ac.png,960x720,PNG,"480,360",2,"None,None",
+3,cursor,cursor_0001,02_鼠标指针_cursor/cursor_0001.png,abd9df31d921da0262348a89e96bb470.png,164x154,PNG,"82,77",2,"-118,180",鼠标指针 1-2-3
+4,cursor,cursor_0002,02_鼠标指针_cursor/cursor_0002.png,ff9793fb15341ef86bd0f78f3a030e93.png,164x154,PNG,"82,77",2,"-118,180",鼠标指针 1-2-3
+5,cursor,cursor_0003,02_鼠标指针_cursor/cursor_0003.png,90273a048b6364de89485333f497e3ce.png,164x154,PNG,"82,77",2,"-118,180",鼠标指针 1-2-3
+6,cursor,heart_1,02_鼠标指针_cursor/heart_1.png,cae08e89bf381a17913995e5c2f7c20c.png,164x154,PNG,"82,77",2,"-118,180",指针变爱心 1-2
+7,cursor,heart_2,02_鼠标指针_cursor/heart_2.png,e514143333ac44e6a3981cb00f832b0c.png,164x154,PNG,"82,77",2,"-118,180",指针变爱心 1-2
+8,tenna,tenna_1,01_主角_tenna/tenna_1.png,bcf4b26319864b5d83e85d4af9b916e1.png,960x720,PNG,"480,360",2,"0,0",待机 idle 1-2-3
+9,tenna,tenna_2,01_主角_tenna/tenna_2.png,3b1cb3a70aed42139cc5ee15575930fa.png,960x720,PNG,"480,360",2,"0,0",待机 idle 1-2-3
+10,tenna,tenna_3,01_主角_tenna/tenna_3.png,af4bc0892c335598ec7c7f3852e57d6b.png,960x720,PNG,"480,360",2,"0,0",待机 idle 1-2-3
+11,tenna,tenna_anticipate_1,01_主角_tenna/tenna_anticipate_1.png,7fff225e92defa99d70178d1898eed10.png,960x720,PNG,"480,360",2,"0,0",摸之前的预备动作 anticipate 1-2-3
+12,tenna,tenna_anticipate_2,01_主角_tenna/tenna_anticipate_2.png,2b48fead43cfaaf488401bc86ca117ba.png,960x720,PNG,"480,360",2,"0,0",摸之前的预备动作 anticipate 1-2-3
+13,tenna,tenna_anticipate_3,01_主角_tenna/tenna_anticipate_3.png,6175f5604ce4914cd6666d68418f90c3.png,960x720,PNG,"480,360",2,"0,0",摸之前的预备动作 anticipate 1-2-3
+14,tenna,tenna_sad,01_主角_tenna/tenna_sad.png,01b75f27b315b5ae4f625a9594569e5a.png,960x720,PNG,"480,360",2,"0,0",难过 sad 单帧
+15,tenna,tenna_bellay1,01_主角_tenna/tenna_bellay1.png,ee02cb699fea1d62634dfd81007efadc.png,960x720,PNG,"480,360",2,"0,0",被戳脸 bellay 1-2-3
+16,tenna,tenna_bellay2,01_主角_tenna/tenna_bellay2.png,d09fcf65f2bda0a6af6434ad7bb4def3.png,960x720,PNG,"480,360",2,"0,0",被戳脸 bellay 1-2-3
+17,tenna,tenna_bellay3,01_主角_tenna/tenna_bellay3.png,ecc95d333b02686dc9d56aa5b13ce8d4.png,960x720,PNG,"480,360",2,"0,0",被戳脸 bellay 1-2-3
+18,tenna,tenna_b_sleep1,01_主角_tenna/tenna_b_sleep1.png,ea95ba5f668cf66f713f0ff87bc53727.png,960x720,PNG,"480,360",2,"0,0",被摸到睡着 b_sleep 1-2-3
+19,tenna,tenna_b_sleep2,01_主角_tenna/tenna_b_sleep2.png,3dd4f3c014b2b891d633dee6152b9bad.png,960x720,PNG,"480,360",2,"0,0",被摸到睡着 b_sleep 1-2-3
+20,tenna,tenna_b_sleep3,01_主角_tenna/tenna_b_sleep3.png,6ea9662a326f55dad588666c10b7a034.png,960x720,PNG,"480,360",2,"0,0",被摸到睡着 b_sleep 1-2-3
+21,tenna,tenna_headpat1,01_主角_tenna/tenna_headpat1.png,2824bea1edab5fa8ba70ba55a9737d94.png,960x720,PNG,"480,360",2,"0,0",摸头 headpat 1-2-3
+22,tenna,tenna_headpat2,01_主角_tenna/tenna_headpat2.png,63505c0849ccc6025650a925ad43f6a0.png,960x720,PNG,"480,360",2,"0,0",摸头 headpat 1-2-3
+23,tenna,tenna_headpat3,01_主角_tenna/tenna_headpat3.png,ccabe4260233fdb9164cd56b3a2400b4.png,960x720,PNG,"480,360",2,"0,0",摸头 headpat 1-2-3
+24,tenna,tenna_h_sleep1,01_主角_tenna/tenna_h_sleep1.png,f128ff65de4f7933d4fe5fd52305f2c5.png,960x720,PNG,"480,360",2,"0,0",摸头睡 h_sleep 1-2-3
+25,tenna,tenna_h_sleep2,01_主角_tenna/tenna_h_sleep2.png,181c1ce5405711fb1a7cdbfb6046e001.png,960x720,PNG,"480,360",2,"0,0",摸头睡 h_sleep 1-2-3
+26,tenna,tenna_h_sleep3,01_主角_tenna/tenna_h_sleep3.png,6055318473dac6df7d6d711e1fef7517.png,960x720,PNG,"480,360",2,"0,0",摸头睡 h_sleep 1-2-3
+27,tenna,tenna_mad1,01_主角_tenna/tenna_mad1.png,7dd4509086966ef60686d1189ba48837.png,960x720,PNG,"480,360",2,"0,0",被惹毛 mad 1-2-3
+28,tenna,tenna_mad2,01_主角_tenna/tenna_mad2.png,a746e9ae3f6aa0abc50c4e93c06d58bd.png,960x720,PNG,"480,360",2,"0,0",被惹毛 mad 1-2-3
+29,tenna,tenna_mad3,01_主角_tenna/tenna_mad3.png,5a8ca4fc7ba9975ccfe316ab9cf20a83.png,960x720,PNG,"480,360",2,"0,0",被惹毛 mad 1-2-3
+30,tenna,tenna_sleep1,01_主角_tenna/tenna_sleep1.png,f1b0cfd78a3f60331adcd5e8c77296ec.png,960x720,PNG,"480,360",2,"0,0",自然睡着 sleep 1-2-3
+31,tenna,tenna_sleep2,01_主角_tenna/tenna_sleep2.png,d25de8f337766cb909b19e600c7b4071.png,960x720,PNG,"480,360",2,"0,0",自然睡着 sleep 1-2-3
+32,tenna,tenna_sleep3,01_主角_tenna/tenna_sleep3.png,5fe1cbc450a67805ba772c7d0b27ca5c.png,960x720,PNG,"480,360",2,"0,0",自然睡着 sleep 1-2-3
+33,plush,plush,04_毛绒玩偶_plush/plush.png,ca7c0eb5219655a3bfd69d325c98d1e3.png,318x448,PNG,"159,224",2,"-180.5,4.5",
+34,plush lol,costume1,05_触碰判定_plush-lol/costume1.svg,bde9d002dae1d379a0fcca61ddd5b6e0.svg,x,SVG,"25.251083318790847,27.230531256060402",1,"-189.5,14",
+35,Head,Gold_0001,06_触碰判定_Head/Gold_0001.png,26bc2e6e450f5ae1a43cf5843c3c1bae.png,470x674,PNG,"292,314",2,"0,0",待机 1-2-3
+36,bellay,Gold_0001,07_触碰判定_bellay/Gold_0001.png,4af57c0c478bf629ca68180b123efcb6.png,604x334,PNG,"376,-26",2,"0,0",待机 1-2-3
+37,Gold_pre_sleep_vers,Gold_0001,08_原版角色_Gold/Gold_0001.png,b74e1b39717cee37929270183af1467e.png,900x720,PNG,"444,360",2,"0,0",待机 1-2-3
+38,Gold_pre_sleep_vers,Gold_0002,08_原版角色_Gold/Gold_0002.png,15ed070aaea3b416b29bc5d6c15d2955.png,960x720,PNG,"480,360",2,"0,0",待机 1-2-3
+39,Gold_pre_sleep_vers,Gold_0003,08_原版角色_Gold/Gold_0003.png,eafa62b831c933e0f41f86d17677a6f5.png,960x720,PNG,"480,360",2,"0,0",待机 1-2-3
+40,Gold_pre_sleep_vers,Gold_Excite_0001,08_原版角色_Gold/Gold_Excite_0001.png,6f065b83091c1f389fc49a07616c7682.png,900x720,PNG,"444,360",2,"0,0",兴奋 1-2-3
+41,Gold_pre_sleep_vers,Gold_Excite_0002,08_原版角色_Gold/Gold_Excite_0002.png,16e0084752e0897b33087926c4757560.png,960x720,PNG,"480,360",2,"0,0",兴奋 1-2-3
+42,Gold_pre_sleep_vers,Gold_Excite_0003,08_原版角色_Gold/Gold_Excite_0003.png,137d4105d69bf648b99420bd675ef54d.png,960x720,PNG,"480,360",2,"0,0",兴奋 1-2-3
+43,Gold_pre_sleep_vers,Gold_sad,08_原版角色_Gold/Gold_sad.png,1a4f8f4e8f416fda0565734e0c969947.png,822x720,PNG,"392,360",2,"0,0",难过 单帧
+44,Gold_pre_sleep_vers,Gold_bellay_0001,08_原版角色_Gold/Gold_bellay_0001.png,2d9793db4168527773a330b5e8ab16b2.png,960x720,PNG,"480,360",2,"0,0",被戳脸 1-2-3
+45,Gold_pre_sleep_vers,Gold_bellay_0002,08_原版角色_Gold/Gold_bellay_0002.png,6a4a39780d8059aa5edd4836a022ad2d.png,960x720,PNG,"480,360",2,"0,0",被戳脸 1-2-3
+46,Gold_pre_sleep_vers,Gold_bellay_0003,08_原版角色_Gold/Gold_bellay_0003.png,8f7545e9bbd4b4e00c525c7cb60549e5.png,960x720,PNG,"480,360",2,"0,0",被戳脸 1-2-3
+47,Gold_pre_sleep_vers,Gold_Head_0002,08_原版角色_Gold/Gold_Head_0002.png,cbcbf7c5a4a9381a96b1ff18f230a6e7.png,960x720,PNG,"480,360",2,"0,0",摸头 1-2-3
+48,Gold_pre_sleep_vers,Gold_Head_0003,08_原版角色_Gold/Gold_Head_0003.png,535c5ab269439fda0aa8c63e307db991.png,960x720,PNG,"480,360",2,"0,0",摸头 1-2-3
+49,Gold_pre_sleep_vers,Gold_Head_0001,08_原版角色_Gold/Gold_Head_0001.png,bfeaa289961c846731a275d4a37bac0d.png,960x720,PNG,"480,360",2,"0,0",摸头 1-2-3
+50,Music,on,03_音乐按钮_Music/on.png,4d30a5db98c9defe3fb5bfbd5a2e7051.png,132x140,PNG,"66,70",2,"213,148",
+51,Music,off,03_音乐按钮_Music/off.png,8f23b4f9fa8a155a80816bc66e4dca3f.png,132x140,PNG,"66,70",2,"213,148",

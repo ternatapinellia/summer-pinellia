@@ -1,0 +1,68 @@
+==================== D:\summer-pinellia\index.html
+MISS | Summer Pinellia
+MISS | ☀️
+MISS | EN
+OK   | 周边展示
+MISS | Deltarune Spamton
+OK   | 拍立得 / 徽章 / 亚克力
+MISS | Deltarune Tenna
+MISS | Defernull Spamton
+MISS | Defernull Tenna
+OK   | 文章
+MISS | 📁 SPT
+OK   | DR SPT 与 DN SPT 相关作品
+MISS | 📁 Tenna
+OK   | DR Tenna 与 DN Tenna 相关作品
+MISS | 📁 Battat
+OK   | Battat 相关作品
+OK   | 项目
+OK   | △ 三角符文相关
+OK   | DELTARUNE Tenna 乙女游戏
+MISS | ADVENTURERROR
+MISS | DELTARUNE Tenna和DEFERNULL Tenna小游戏合集
+MISS | drt换装小游戏和dnt触摸小游戏
+OK   | DNT桌宠
+OK   | Windows桌面宠物程序
+OK   | SWAP SPAMTON桌宠
+MISS | windows compet
+OK   | Windows桌面打字&手柄识别工具，含三角符文各种角色皮肤
+MISS | ⚙ SeaDice & OpenQQ
+OK   | OpenQQ同步桥
+OK   | SeaDice OpenQQ数据同步工具
+OK   | QQ Webhook Gateway
+OK   | QQ官方机器人Webhook部署网关
+OK   | 留言
+OK   | 发送
+MISS | 🎵
+OK   | 当前音乐：
+OK   | 未播放
+MISS | ⏮
+MISS | ▶
+MISS | ⏭
+==================== D:\summer-pinellia\projects\tenna-game\index.html
+MISS | TENNA-GAME
+MISS | ☀️
+MISS | EN
+OK   | ← 返回首页
+MISS | Deltarune tenna换装小游戏
+OK   | 游戏简介
+MISS | 像素风格的tenna换装小游戏，共六套服装！
+MISS | 除了换装功能还有给tenna照相成为拍立得的功能。
+MISS | 游玩提示
+MISS | 本游戏仅提供网页版本。
+MISS | 游玩地址
+MISS | 网页版可以直接在浏览器里开玩，不用下载
+OK   | 网页版直接游玩
+MISS | Defernull tenna触摸小游戏
+MISS | 像素风格的dfn tenna的pet小游戏，可以摸脑袋和胸口以及左侧的娃娃。
+MISS | 摸到一定时长以后会触发特定的动画效果。
+MISS | 本游戏仅提供网页版本。作者不会这个软件所以是用python写的脚本。
+MISS | Thanks to moms_against_tenna for the project PET THAT CRT!!.Thanks to WooperBurger for the project GoldPetterz，and WoopyFish on twt.music and sfx belongs to toby fox and the deltarune team and underfellx on twt.
+OK   | 留言
+OK   | 发送
+MISS | 🎵
+OK   | 当前音乐：
+OK   | 未播放
+MISS | ⏮
+MISS | ▶
+MISS | ⏭

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>TENNA-GAME</title>
+
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+
+
+<body>
+
+
+
+
+
+<!-- Theme Button -->
+
+<div id="theme-btn">
+
+☀️
+
+</div>
+
+<div id="lang-btn" class="lang-btn" title="Switch to English" onclick="switchLang()">EN</div>
+
+
+
+
+
+<a class="back-btn" href="../../index.html">
+← 返回首页
+</a>
+
+
+
+<div class="project-page">
+
+
+
+<h1>
+Deltarune tenna换装小游戏
+</h1>
+
+
+<img src="main.png" class="project-main-image">
+
+<h2>
+游戏简介
+</h2>
+
+<p>
+像素风格的tenna换装小游戏，共六套服装！
+</p>
+
+<p>
+除了换装功能还有给tenna照相成为拍立得的功能。
+</p>
+<h2>
+游玩提示
+</h2>
+
+<p>
+本游戏仅提供网页版本。
+</p>
+
+<h2>
+游玩地址
+</h2>
+
+
+
+<p class="download-note">
+网页版可以直接在浏览器里开玩，不用下载
+</p>
+
+<div class="download-actions">
+
+<a class="download-btn" href="tenna dressup.html" target="_blank" rel="noopener">
+网页版直接游玩
+</a>
+
+</div>
+
+</div>
+<div class="project-page">
+<h1>
+Defernull tenna触摸小游戏
+</h1>
+
+
+<img src="main1.png" class="project-main-image">
+
+<h2>
+游戏简介
+</h2>
+
+<p>
+像素风格的dfn tenna的pet小游戏，可以摸脑袋和胸口以及左侧的娃娃。
+</p>
+
+<p>
+摸到一定时长以后会触发特定的动画效果。
+</p>
+<h2>
+游玩提示
+</h2>
+
+<p>
+本游戏仅提供网页版本。作者不会这个软件所以是用python写的脚本。
+</p>
+<p>
+Thanks to moms_against_tenna for the project PET THAT CRT!!.Thanks to WooperBurger for the project GoldPetterz，and WoopyFish on twt.music and sfx belongs to toby fox and the deltarune team and underfellx on twt.
+</p>
+<h2>
+游玩地址
+</h2>
+
+
+
+<p class="download-note">
+网页版可以直接在浏览器里开玩，不用下载
+</p>
+
+<div class="download-actions">
+
+<a class="download-btn" href="PET_THAT_DFN_CRT/PET_THAT_CRT.html" target="_blank" rel="noopener">
+网页版直接游玩
+</a>
+
+</div>
+
+</div>
+
+
+<div class="comment-box">
+<h3>
+留言
+</h3>
+
+
+<textarea
+id="message"
+placeholder="留下你的留言">
+</textarea>
+
+
+
+<button onclick="sendComment()">
+
+发送
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<audio id="bgm" loop></audio>
+
+
+<div class="music-box">
+
+
+<div class="music-title">
+
+<span class="music-icon">
+🎵
+</span>
+
+当前音乐：
+
+<span id="musicName">
+未播放
+</span>
+
+</div>
+
+
+<div class="music-line"></div>
+
+
+<div class="music-controls">
+
+
+<button class="music-btn small" onclick="prevMusic()">
+⏮
+</button>
+
+
+<button id="playBtn" class="music-btn play" onclick="toggleMusic()">
+▶
+</button>
+
+
+<button class="music-btn small" onclick="nextMusic()">
+⏭
+</button>
+
+
+<select id="songSelect"></select>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script src="../../theme.js"></script>
+<script src="../../script.js"></script><script src="../../lang.js"></script>
+</body>
+
+
+</html>
+
+
+
+
+
+
+
+
+
