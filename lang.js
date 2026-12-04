@@ -328,6 +328,22 @@
   "qq222 -> openqq444 允许 qq222 -> openqq555 允许（同一个旧QQ，不同官 bot） qq222 -> openqq444 再绑 拒绝 qq233 -> openqq444 允许": "qq222 -> openqq444  allowed\nqq222 -> openqq555  allowed (same old QQ, different official bot)\nqq222 -> openqq444 again  rejected\nqq233 -> openqq444  allowed",
   "在目标QQ 群执行： 如 .旧QQ绑定 2522629086 1081354778，也就是格式是： .旧QQ绑定 <本账号QQ><本QQ群账号>，后bot会朝你使用账号的QQ号@qq.com发送验证码邮件，输入 .旧QQ验证码+6位数字 即可完成绑定。 同一个旧QQ可以分别绑到多个不同的OpenQQ账号，不用先解绑；只有完全相同的组合重复绑定才会失败。 QQ号+群号可用于多群进行绑定查询log。": "Run this in the target QQ group, e.g. .旧QQ绑定 2522629086 1081354778 - the format is .旧QQ绑定 <this account QQ><this QQ group>. The bot then emails a verification code to <old QQ>@qq.com; enter .旧QQ验证码 plus the 6 digits to finish binding. One old QQ can be bound to several different OpenQQ accounts with no need to unbind first; only re-binding the exact same combination fails. The QQ number plus group number can be used to look up logs bound in multiple groups.",
   "源码仓库和 Release 都在 GitHub：github.com/ternatapinellia/qq-webhook-gateway": "The source repository and Release are both on GitHub: github.com/ternatapinellia/qq-webhook-gateway",
+  /* --- home page project card: tenna-game --- */
+  "DELTARUNE Tenna和DEFERNULL Tenna小游戏合集": "DELTARUNE Tenna & DEFERNULL Tenna Mini-game Collection",
+  "drt换装小游戏和dnt触摸小游戏": "DRT dress-up mini-game and DNT touch mini-game",
+  /* --- projects/tenna-game --- */
+  "Deltarune tenna换装小游戏": "Deltarune Tenna Dress-up Mini-game",
+  "像素风格的tenna换装小游戏，共六套服装！": "A pixel-art Tenna dress-up mini-game with six outfits!",
+  "除了换装功能还有给tenna照相成为拍立得的功能。": "Besides dressing up, you can also photograph Tenna to make a Polaroid.",
+  "游玩提示": "Play tips",
+  "本游戏仅提供网页版本。": "This game is available as a web version only.",
+  "游玩地址": "Where to play",
+  "网页版可以直接在浏览器里开玩，不用下载": "The web version plays right in your browser, no download needed",
+  "Defernull tenna触摸小游戏": "Defernull Tenna Touch Mini-game",
+  "像素风格的dfn tenna的pet小游戏，可以摸脑袋和胸口以及左侧的娃娃。": "A pixel-art DFN Tenna pet mini-game: you can pat the head, the chest and the doll on the left.",
+  "摸到一定时长以后会触发特定的动画效果。": "Pat for a certain length of time and special animations are triggered.",
+  "本游戏仅提供网页版本。作者不会这个软件所以是用python写的脚本。": "This game is available as a web version only. The author did not know this software, so it is a script written in Python.",
+  "Thanks to moms_against_tenna for the project PET THAT CRT!!.Thanks to WooperBurger for the project GoldPetterz，and WoopyFish on twt.music and sfx belongs to toby fox and the deltarune team and underfellx on twt.": "Thanks to moms_against_tenna for the project PET THAT CRT!!. Thanks to WooperBurger for the project GoldPetterz, and WoopyFish on twt. Music and sfx belong to Toby Fox and the Deltarune team, and underfellx on twt.",
 };
   var LANGS = {
   "zh": {
