@@ -1,5 +1,6 @@
-PET THAT CRT · 离线单文件版
-============================
+﻿PET THAT CRT · 网页版
+====================
+
 
 【怎么玩】
 双击 PET_THAT_CRT.html（连同旁边的 js 文件夹一起放在哪都行）→ 点一下中间的“点这里开始” → 直接玩。
@@ -9,7 +10,21 @@ PET THAT CRT · 离线单文件版
       摸久了会触发别的反应；右下角是音乐开关。
 注意：刚点开始时那 1~2 秒，主角会先停在“难过”的立绘上把开场音说完，然后才开始待机眨眼，这是原作设定，不是卡住。
 
-【这次修好的三件事】
+【这次修好的四件事】
+4) 摸到发狂以后，手会被一点点拉到屏幕上 —— 按住玩偶满 15 秒，屏幕进入
+   tenna_mad1/2/3 发狂状态后，原来那只手（cursor）还停在手指上，发狂立绘
+   和手是分开的。现在加了变量 cursor_snap：一进入 mad 状态就置 1，手用
+   1.5 秒平滑地滑到屏幕正面（Scratch 坐标 8, 15），曲线是“开头慢、中间快、
+   最后收住”，能看到它一路移过去、不会一帧闪过去；到位后就停在那儿不动，
+   鼠标再动也不跟。松手后手用 0.5 秒滑回手指，然后恢复普通跟随。
+   同时把 plush 的判定从“手 touching 玩偶”改成
+   “（手在玩偶上 或 正在吸附）且 按住”，否则手一拉走、plush 就归 0，
+   mad 只闪一秒就断了。想调速度和落点：改 patch_cursor_glide.py 顶部的
+   GLIDE_IN / GLIDE_OUT / SNAP_X / SNAP_Y，再跑一次 patch_cursor_glide.py。
+   退回到“瞬间吸收”的旧版就用 PET_THAT_CRT.before-cursor-glide.sb3 / .html；
+   再往前（还没有吸附功能）的版本是 PET_THAT_CRT.before-cursor-snap.sb3 / .html。
+
+【之前修好的三件事】
 3) 摸到犯困以后松手不睡觉 —— 原逻辑里只有一直按住满 30 秒才会睡着，
    中途松手（哪怕已经犯困、画面已经是 tenna_h_sleep / b_sleep 那几张）
    计数会被清零，直接回到待机，所以基本摸不到睡觉。
@@ -31,35 +46,18 @@ PET THAT CRT · 离线单文件版
    页面却还在引用 js/scratch-*.js，所以“单文件”其实是半成品。
    现在运行期和 html 放在同一个文件夹里，整个文件夹拷走就能玩。
 
-【这个文件夹里有什么】
-PET_THAT_CRT.html          游戏本体，双击即玩
-PET_THAT_CRT.sb3           工程源文件（要改素材改这个，需要 Scratch/TurboWarp）
-PET_THAT_CRT.旧版备份.html 上一版（没声音的那版），留着以防万一
-PET_THAT_CRT.改睡觉逻辑前.* 改睡觉逻辑之前的版本，想退回去就用它
-player_template.html       播放器模板（打包脚本用，别删）
-repack_player.py           重新打包脚本
-重新打包.bat               双击它 = 跑一次上面那个脚本
-js/                        运行期文件 + crt-audio.js（音频引擎），别删
-替换素材/                  换图用的图片和音效 + 替换清单 CSV，和 html 放在一起
+【这个文件夹里有什么（2026-12-05 清理后）】
+PET_THAT_CRT.html          游戏本体，网页就是它
+PET_THAT_CRT.sb3           工程源文件（要改素材/积木改这个，需要 Scratch 或 TurboWarp）
+js/                        运行期文件 + crt-audio.js（音频引擎），千万别删
 说明.txt                   本文件
 
-【以后换素材的流程】
-1. 按 本文件夹\替换素材 里的文件名把重画好的图放好
-   （那目录里有替换清单 CSV，写明每张图的角色名/造型名/尺寸/旋转中心/用途）
-2. 双击 重新打包.bat
-
-   脚本会自动去这两个地方找素材，找到就替换，找不到就只更新播放器：
-      本文件夹\替换素材\          <- 优先用这里
-      C:\Users\mlxxz\Downloads\CRT桌宠_替换素材   <- 旧位置的备用副本（换电脑就没有了）
-   素材副本已经放进本文件夹，所以整个文件夹搬到哪都能继续改图重打包。
-   想临时指定别的素材目录：repack_player.py --assets "某个目录"
-   想完全不动素材、只重新生成 html：repack_player.py --no-replace
-
-3. 双击 PET_THAT_CRT.html 试玩
-
-【注意事项】
-- 别把 PET_THAT_CRT.sb3 挪走，打包脚本靠它；脚本只读它，不会改动它。
-- 换图尽量保持画布尺寸不变：主角那 25 张是整张 960x720 舞台大小，
-  角色只画在中间一块，换图时不要把画布裁小，否则位置会偏。
-- 触摸判定（Head / bellay / plush lol）那三张是隐形遮罩，画的是“手掌/脸”的形状，
-  换图时必须保持黑色不透明区域的位置形状，否则摸不到。
+【已经清掉的东西】
+打包脚本（repack_player.py / 重新打包.bat / player_template.html）、patch_cursor_glide.py、
+patch_cursor_snap.py、patch_sleep_logic.py、调试探针（_crt_probe.py / _crt_probe_page.html /
+_crt_test.html / _mask_overlay.png / _resolve_logic.py）、旧版备份
+PET_THAT_CRT.before-cursor-glide.{html,sb3} 和 before-cursor-snap.{html,sb3}、
+替换素材/（导出的图片音效清单）、_音效原始备份_20261203/、__pycache__/。
+合计 138 MB，全部走回收站删的，需要哪个还能还原。
+注意：以后想重新打一次 html，得先补回 repack_player.py + player_template.html；
+只想改素材就直接改 sb3 再手动导出。
