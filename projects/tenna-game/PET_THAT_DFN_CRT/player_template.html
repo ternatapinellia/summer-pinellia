@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>PET THAT CRT</title>
+<style>
+  html, body { margin:0; height:100%; background:#0d0d12; overflow:hidden;
+               position:fixed; width:100%; overscroll-behavior:none;
+               -webkit-tap-highlight-color:transparent;
+               font-family:"Microsoft YaHei",sans-serif; }
+  #wrap { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+          touch-action:none; }
+  canvas { display:block; max-width:100vw; max-height:100vh;
+           touch-action:none; -webkit-user-select:none; user-select:none; }
+  #hint { position:fixed; left:50%; bottom:14px; transform:translateX(-50%);
+          color:#8c8c99; font-size:13px; user-select:none; white-space:nowrap; }
+  #status { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%);
+            color:#d8d8e0; font-size:14px; text-align:center; }
+  #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+           background:rgba(8,8,12,.82); color:#f0f0f6; cursor:pointer; user-select:none;
+           font:16px/1.9 "Microsoft YaHei",sans-serif; text-align:center; z-index:9; }
+  #start b { display:block; font-size:22px; margin-bottom:6px; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="stage" width="480" height="360"></canvas></div>
+<div id="status">加载中…</div>
+<div id="start" style="display:none"><div><b>点这里开始</b>把鼠标移到左边毛绒玩偶上按住就是摸它</div></div>
+<div id="hint">把鼠标移到左边的毛绒玩偶上按住 = 摸它 · 看到选项框直接点鼠标就行</div>
+<script src="js/scratch-storage.js"></script>
+<script src="js/scratch-svg-renderer.js"></script>
+<script src="js/scratch-render.js"></script>
+<script src="js/scratch-vm.js"></script>
+<script src="js/crt-audio.js"></script>
+<script id="project-data" type="text/plain">__B64__</script>
+<script>
+(function () {
+  var statusEl = document.getElementById('status');
+  var LOGS = []; window.LOGS = LOGS;
+  function note(s) { LOGS.push(String(s)); document.title = 'LOGS::' + JSON.stringify(LOGS); }
+  window.onerror = function (m, src, line) { note('ERR ' + m + ' @' + line); };
+
+  var bitmapAdapter = {
+    resize: function (canvas, w, h) {
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(canvas, 0, 0, w, h); return c;
+    },
+    convertDataURIToBinary: function (dataURI) {
+      var raw = atob(dataURI.replace(/^data:image\/[a-z]+;base64,/, ''));
+      var arr = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+      return arr;
+    }
+  };
+
+  function b64buf(b64) {
+    var bin = atob(b64), n = bin.length, bytes = new Uint8Array(n);
+    for (var i = 0; i < n; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  var cv = document.getElementById('stage');
+  function fit() {
+    var s = Math.min(window.innerWidth / 480, window.innerHeight / 360);
+    cv.style.width = (480 * s) + 'px'; cv.style.height = (360 * s) + 'px';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  try {
+    var vm = new window.VirtualMachine();
+    window.vm = vm;
+    var renderer = new window.ScratchRender(cv);
+    window.renderer = renderer;
+    vm.attachRenderer(renderer);
+    vm.attachV2BitmapAdapter(bitmapAdapter);
+    if (window.ScratchStorage && window.ScratchStorage.ScratchStorage) {
+      vm.attachStorage(new window.ScratchStorage.ScratchStorage());
+    }
+
+    // The bundled scratch-vm has no audio engine of its own (scratch-audio is
+    // an external module in that build), and with none attached it skips every
+    // sound silently. Attach ours before loading so sounds decode into it.
+    var audioEngine = null;
+    try {
+      if (window.CRTAudioEngine) {
+        audioEngine = new window.CRTAudioEngine();
+        vm.attachAudioEngine(audioEngine);
+        note('AUDIO_ENGINE ok state=' + (audioEngine.audioContext && audioEngine.audioContext.state));
+      } else {
+        note('AUDIO_ENGINE missing');
+      }
+    } catch (err) { note('AUDIO_ENGINE fail ' + err); }
+
+    vm.on('error', function (e) { note('VM ' + (e && e.message)); });
+
+    var b64 = document.getElementById('project-data').textContent.replace(/\s+/g, '');
+    note('b64 len ' + b64.length);
+    vm.loadProject(b64buf(b64)).then(function () {
+      note('LOADED targets=' + vm.runtime.targets.length);
+      vm.start();
+      statusEl.style.display = 'none';
+      // Phone browsers report buttons === 0 on touch-driven pointermove, so the
+      // old "buttons === 1" test left the VM thinking the finger was lifted and
+      // sprites only moved when the finger was re-planted. Track pressed state
+      // ourselves and always post the real pointer position.
+      function send(x, y, down) {
+        var r = cv.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var cx = (x - r.left) * (480 / r.width);
+        var cy = (y - r.top) * (360 / r.height);
+        cx = Math.max(0, Math.min(480, cx));
+        cy = Math.max(0, Math.min(360, cy));
+        vm.postIOData('mouse', {
+          x: cx, y: cy,
+          canvasWidth: 480, canvasHeight: 360, isDown: down
+        });
+      }
+
+      var pressed = false;
+
+      // Listen on the canvas, not on document: while the #start overlay is up it
+      // swallows these events, so no pointer state leaks past the "tap to start".
+      // touch-action:none in CSS already stops scroll/zoom/double-tap, so no
+      // preventDefault() is needed here -- and skipping it keeps the browser's
+      // normal click generation working for the overlay.
+      if (window.PointerEvent) {
+        var activePointer = null;
+        cv.addEventListener('pointerdown', function (e) {
+          if (activePointer !== null && e.pointerId !== activePointer) return;
+          activePointer = e.pointerId; pressed = true;
+          try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+          send(e.clientX, e.clientY, true);
+        });
+        cv.addEventListener('pointermove', function (e) {
+          if (activePointer !== null && e.pointerId !== activePointer) return;
+          send(e.clientX, e.clientY, pressed);
+        });
+        function release(e) {
+          if (e.type !== 'pointercancel' && activePointer !== null && e.pointerId !== activePointer) return;
+          if (!pressed && activePointer === null) return;
+          pressed = false; activePointer = null;
+          try { if (e.pointerId != null) cv.releasePointerCapture(e.pointerId); } catch (err) {}
+          if (e.clientX != null) send(e.clientX, e.clientY, false);
+        }
+        cv.addEventListener('pointerup', release);
+        cv.addEventListener('pointercancel', release);
+        // Capture keeps moves flowing to the canvas even off-canvas, but some
+        // mobile browsers still end the stream with cancel -- never leave the
+        // VM stuck in "held".
+        window.addEventListener('blur', function () {
+          if (pressed) { pressed = false; activePointer = null; vm.postIOData('mouse', { isDown: false }); }
+        });
+      } else {
+        // Fallback for older mobile browsers with no Pointer Events.
+        cv.addEventListener('touchstart', function (e) {
+          var t = e.changedTouches[0]; pressed = true;
+          send(t.clientX, t.clientY, true);
+        }, { passive: true });
+        cv.addEventListener('touchmove', function (e) {
+          var t = e.changedTouches[0];
+          send(t.clientX, t.clientY, pressed);
+        }, { passive: true });
+        function touchEnd(e) {
+          var t = e.changedTouches[0];
+          pressed = false; send(t.clientX, t.clientY, false);
+        }
+        cv.addEventListener('touchend', touchEnd, { passive: true });
+        cv.addEventListener('touchcancel', touchEnd, { passive: true });
+        cv.addEventListener('mousedown', function (e) { pressed = true; send(e.clientX, e.clientY, true); });
+        cv.addEventListener('mousemove', function (e) { send(e.clientX, e.clientY, pressed); });
+        cv.addEventListener('mouseup', function (e) { pressed = false; send(e.clientX, e.clientY, false); });
+      }
+      var startEl = document.getElementById('start');
+      startEl.style.display = 'flex';
+      var started = false;
+      function begin() {
+        if (started) return;
+        started = true;
+        startEl.style.display = 'none';
+        try {
+          if (audioEngine && audioEngine.resume) audioEngine.resume();
+        } catch (err) { note('AUDIO ' + err); }
+        vm.greenFlag();
+        window.RUNNING = true;
+        note('STARTED');
+      }
+      // Tap-first: pointerup/touchend fire reliably on phones even when a click
+      // is suppressed, and the Keydown fallback covers hardware keyboards.
+      startEl.addEventListener('pointerup', begin);
+      startEl.addEventListener('touchend', begin);
+      startEl.addEventListener('click', begin);
+      startEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') begin();
+      });
+      note('READY');
+    })['catch'](function (e) {
+      note('FAIL ' + (e && (e.stack || e.message)));
+      statusEl.textContent = '加载失败：' + (e && e.message);
+    });
+  } catch (e) {
+    note('BOOTFAIL ' + (e && (e.stack || e.message)));
+    statusEl.textContent = '启动失败：' + (e && e.message);
+  }
+})();
+</script>
+</body>
+</html>
