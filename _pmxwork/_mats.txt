@@ -1,0 +1,17 @@
+texs (6):
+   0 '제목 없는 디자인 (3).png'
+   1 'image.png'
+   2 'image (4).png'
+   3 'image (3).png'
+   4 'SkillObj_Ennaios_Book_Paper_Tex_Diffuse.png'
+   5 'Avatar_Male_Bow_Ennaios_Tex_Face_Diffuse.png'
+
+mats (8):
+   0 ['Avatar_Male_Bow_Ennaios_Mat_Pupil.004', '', 1674]
+   1 ['Avatar_Male_Bow_Ennaios_Mat_Hair.004', '', 48438]
+   2 ['Avatar_Male_Bow_Ennaios_Mat_Body01.004', '', 24810]
+   3 ['Avatar_Male_Bow_Ennaios_Mat_Body.004', '', 63294]
+   4 ['SkillObj_Ennaios_Book_Paper_Mat.004', '', 90]
+   5 ['Avatar_Male_Bow_Ennaios_Mat_Brow.004', '', 810]
+   6 ['Avatar_Male_Bow_Ennaios_Mat_Face.004', '', 4410]
+   7 ['Avatar_Male_Bow_Ennaios_Mat_Eye.004', '', 7554]

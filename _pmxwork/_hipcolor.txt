@@ -1,0 +1,8 @@
+other 19029
+coat 3020
+upper 2173
+legL 1746
+legR 1746
+pelvis 282
+legRtwist 147
+legLtwist 146

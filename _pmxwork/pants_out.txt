@@ -1,0 +1,21 @@
+﻿pants-ish verts (Body mats): 24439
+y  n  legShare  pelvShare  otherShare   top3
+ 8.00  18     1.00      0.00     -0.00  {'左足': 0.82, '左ひざ': 0.14, 'Bone_KneeA01_L': 0.02}
+ 8.50  16     1.00      0.00      0.00  {'左足': 0.91, 'Bone_ThighT01_L': 0.09}
+ 9.50  14     1.00      0.00      0.00  {'左足': 0.69, 'Bone_ThighT01_L': 0.31}
+10.50  18     0.78      0.00      0.22  {'Bone_ThighT01_L': 0.47, '左足': 0.31, 'Bone_DressB03_L': 0.14, 'Bone_DressB04_L': 0.05}
+11.00  20     0.69      0.01      0.31  {'Bone_ThighT01_L': 0.59, 'Bone_DressB03_L': 0.19, '左足': 0.1, 'Bone_DressB02_L': 0.08}
+11.50  12     0.00      0.00      1.00  {'Bone_DressB03_L': 0.57, 'Bone_DressB02_L': 0.41}
+12.00  23     0.58      0.03      0.42  {'Bone_ThighT01_L': 0.55, 'Bone_DressB02_L': 0.2, 'Bone_DressB03_L': 0.14, 'Bone_DressC03_L': 0.02}
+12.50  26     0.50      0.08      0.50  {'Bone_ThighT01_L': 0.5, 'Bone_DressB02_L': 0.23, 'Bone_DressB03_L': 0.09, 'Bone_PelvisT01_M': 0.07}
+13.00  50     0.37      0.20      0.63  {'Bone_ThighT01_L': 0.37, 'Bone_PelvisT01_M': 0.2, 'Bone_DressB02_L': 0.13, 'Bone_DressA02_L': 0.12}
+13.50  57     0.22      0.18      0.78  {'Bone_ThighT01_L': 0.22, 'Bone_PelvisT01_M': 0.18, 'Bone_DressA02_L': 0.13, 'Bone_DressB02_L': 0.13}
+14.00  83     0.06      0.12      0.94  {'Bone_DressC02_L': 0.22, 'Bone_DressA02_L': 0.15, 'Bone_PelvisT01_M': 0.12, 'Bone_DressC01_L': 0.11}
+14.50 116     0.02      0.14      0.98  {'Bone_DressB01_L': 0.16, 'Bone_DressA02_L': 0.15, 'Bone_DressA01_L': 0.14, 'Bone_PelvisT01_M': 0.14}
+15.00  91     0.01      0.17      0.99  {'Bone_DressC01_L': 0.22, 'Bone_PelvisT01_M': 0.17, 'Bone_DressB01_L': 0.13, 'Bone_DressAA01_L': 0.1}
+15.50 146     0.00      0.10      1.00  {'Bone_DressC01_L': 0.23, 'Bone_DressB01_L': 0.14, 'Bone_SpineT01_M': 0.11, 'Bone_PelvisT01_M': 0.1}
+16.00 257     0.00      0.13      1.00  {'Bone_DressT01_M': 0.31, 'Bone_SpineT01_M': 0.21, 'Bone_Spine1T01_M': 0.13, 'Bone_PelvisT01_M': 0.13}
+16.50 106     0.00      0.00      1.00  {'Bone_DressT01_M': 0.56, '上半身1': 0.26, 'Bone_Spine1T01_M': 0.16, '上半身2': 0.0}
+17.00 147     0.00      0.00      1.00  {'Bone_DressT01_M': 0.4, 'Bone_Spine1T01_M': 0.33, '上半身1': 0.15, '上半身2': 0.12}
+17.50 104     0.00      0.00      1.00  {'上半身2': 0.53, 'Bone_Spine1T01_M': 0.24, '上半身1': 0.15, 'Bone_DressT01_M': 0.07}
+18.00 117     0.00      0.00      1.00  {'上半身2': 0.71, 'Bone_Spine1T01_M': 0.13, 'Bone_SRibbonA02_L': 0.04, '左肩': 0.04}

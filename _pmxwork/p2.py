@@ -1,4 +1,4 @@
-﻿import struct, sys, json
+import struct, sys, json
 P=sys.argv[1]
 data=open(P,"rb").read()
 def rd(p): return struct.unpack_from("<i",data,p)[0]
@@ -41,12 +41,12 @@ for i in range(vc):
     p+=add_uv*16
     dt=data[p]; p+=1
     if dt==0:
-        b,p=gidx(p,vsize); w=[1.0]
+        b0,p=gidx(p,vsize); bv=[b0]; w=[1.0]
     elif dt==1:
-        b0,p=gidx(p,vsize); b1,p=gidx(p,vsize); w0=rf(p); p+=4; b=[b0,b1]; w=[w0,1.0-w0]
+        b0,p=gidx(p,vsize); b1,p=gidx(p,vsize); w0=rf(p); p+=4; bv=[b0,b1]; w=[w0,1.0-w0]
     elif dt==2:
-        b=[0,0,0,0]
-        for k in range(4): b[k],p=gidx(p,vsize)
+        bv=[0,0,0,0]
+        for k in range(4): bv[k],p=gidx(p,vsize)
         w=list(struct.unpack_from("<4f",data,p)); p+=16
     elif dt==3:
         b0,p=gidx(p,vsize); b1,p=gidx(p,vsize)
@@ -54,15 +54,15 @@ for i in range(vc):
         c=struct.unpack_from("<3f",data,p); p+=12
         r0=struct.unpack_from("<3f",data,p); p+=12
         r1=struct.unpack_from("<3f",data,p); p+=12
-        b=[b0,b1]; w=[w0,w1]
+        bv=[b0,b1]; w=[w0,w1]
     elif dt==4:
-        b=[0,0,0,0]
-        for k in range(4): b[k],p=gidx(p,vsize)
+        bv=[0,0,0,0]
+        for k in range(4): bv[k],p=gidx(p,vsize)
         w=list(struct.unpack_from("<4f",data,p)); p+=16
     else:
         raise Exception("dt %d at vert %d"%(dt,i))
     p+=4 # edge scale
-    verts.append((pos,dt,tuple(b),tuple(w)))
+    verts.append((pos,dt,tuple(bv),tuple(w)))
 print("parsed verts",len(verts),"p",p,file=sys.stderr)
 sc=rd(p); p+=4
 faces=struct.unpack_from("<%dH"%sc,data,p); p+=sc*vsize

@@ -1,0 +1,8 @@
+﻿[589] Let me run a decisive measurement: group the mesh by which bone actually drives it, and compare the leg mesh's top edge against the hip bone position.
+[612] Let me check the remaining screenshot and the full bone list to see how leg/thigh bones relate.
+[622] Let me reuse my earlier scripts and check what the crotch/hip measurements actually showed.
+[645] Let me pin down exactly which bones own the leg mesh, plotted by height.
+[652] Let me profile the torso/hip mesh geometry precisely to find the actual waist vs. hip joint lines.
+[696] 我先接上刚才的进度，核对一下目前进行到哪一步、哪些内容已经完成。
+[734] 进度已经接上了：这是同一个 PMX 骨骼修复任务的延续。我先把工作目录里最近的测量结果读出来。
+[749] output 是 GBK 控制台导致的乱码。我把关键脚本的输出写成 UTF-8 文件再读，同时先把上一轮的分析结论恢复出来。
